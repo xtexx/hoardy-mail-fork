@@ -43,7 +43,6 @@ from kisstdlib.getpass_ext import getpass_pinentry
 
 __prog__ = "hoardy-mail"
 defenc = _sys.getdefaultencoding()
-myhostname = _socket.gethostname()
 smypid = str(os.getpid())
 
 
@@ -1178,7 +1177,7 @@ def do_fetch_batch(
                     tmp_path = os.path.join(
                         destdir,
                         "tmp",
-                        f"IAP_{smypid}_{sepoch_ms}_{str(tmp_num)}.{myhostname},S={sflen}.part",
+                        f"IAP_{smypid}_{sepoch_ms}_{str(tmp_num)},S={sflen}.part",
                     )
                     tmp_num += 1
 
@@ -1298,16 +1297,16 @@ def do_fetch_batch(
         else:
             # rename files to destination
             for uid, msghash, sflen, tmp_path in synced:
-                msg_num = 0
-                while True:
-                    msg_path = os.path.join(
-                        ddir, f"IAH_{msghash}_{str(msg_num)}.{myhostname},S={sflen}"
-                    )
-                    msg_num += 1
+                msg_path = os.path.join(
+                    ddir, f"IAH_{msghash},S={sflen}"
+                )
 
-                    if os.path.exists(msg_path):
-                        continue
-                    break
+                if os.path.exists(msg_path):
+                    try:
+                        os.unlink(tmp_path)
+                    except Exception:
+                        pass
+                    continue
 
                 try:
                     os.rename(tmp_path, msg_path)
