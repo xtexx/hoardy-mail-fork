@@ -1172,6 +1172,11 @@ def do_fetch_batch(
 
             try:
                 tf: _t.Any
+
+                dst_path = os.path.join(destdir, "dst", f"IAH_{msghash},S={sflen}")
+                if os.path.exists(dst_path):
+                    continue
+
                 tmp_path: str
                 while True:
                     tmp_path = os.path.join(
@@ -1310,6 +1315,7 @@ def do_fetch_batch(
 
                 try:
                     os.rename(tmp_path, msg_path)
+                    printf("       delivered %s (%dB)", msghash, sflen)
                 except Exception as exc:
                     failed_uids.append(uid)
                     try:
