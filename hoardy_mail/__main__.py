@@ -1315,7 +1315,7 @@ def do_fetch_batch(
 
                 try:
                     os.rename(tmp_path, msg_path)
-                    printf("       delivered %s (%dB)", msghash, sflen)
+                    printf("       delivered %s (%sB)", msghash, sflen)
                 except Exception as exc:
                     failed_uids.append(uid)
                     try:
